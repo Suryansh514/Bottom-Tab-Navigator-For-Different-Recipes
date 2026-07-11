@@ -1,20 +1,53 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import RecipeScreen from './RecipeScreen';
+import RecipeDetailsScreen from './RecipeDetailsScreen';
+import SettingsScreen from './SettingsScreen';
 
-export default function App() {
+const Tab = createBottomTabNavigator();
+const Stack = createNativeStackNavigator();
+
+// This Stack handles moving from the list to the specific recipe details
+function RecipeStack() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <Stack.Navigator>
+      <Stack.Screen 
+        name="RecipeList" 
+        component={RecipeScreen} 
+        options={{ title: 'Our Recipes', headerTitleAlign: 'center' }} 
+      />
+      <Stack.Screen 
+        name="RecipeDetails" 
+        component={RecipeDetailsScreen} 
+        options={{ title: 'Recipe Details', headerTitleAlign: 'center' }} 
+      />
+    </Stack.Navigator>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Tab.Navigator 
+        screenOptions={{ 
+          tabBarActiveTintColor: '#FF6347', 
+          tabBarInactiveTintColor: 'gray',
+          headerShown: false 
+        }}
+      >
+        <Tab.Screen 
+          name="RecipesTab" 
+          component={RecipeStack} 
+          options={{ title: 'Recipes' }} 
+        />
+        <Tab.Screen 
+          name="Settings" 
+          component={SettingsScreen} 
+          options={{ title: 'Settings', headerShown: true, headerTitleAlign: 'center' }} 
+        />
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
+}
